@@ -1,0 +1,14 @@
+<head>
+    <style>
+        .hover-line {
+            stroke: whitesmoke;
+            stroke-width: 1px;
+        }
+    </style>
+</head>
+<div id="shotDistance" class="mx-2 m-4 d-flex flex-column" style="justify-content: center; align-items: center;">
+    <select id="gameSelect" name="gameName" onchange="handleGameChange(event)" style="width: fit-content;">
+        <option value="" selected>Select Game</option>
+    </select>
+    <svg id="shotDistance-chart" width="100%" height="700"></svg>
+</div>

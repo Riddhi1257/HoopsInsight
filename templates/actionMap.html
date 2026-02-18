@@ -1,0 +1,39 @@
+{% block actionMap %}
+<head>
+    <style>
+        #treemap_div {
+                float:left;
+                width:500px;
+                padding:10px;
+            }
+        #treemap_svg {
+                width: 480px;
+                height:500px;  
+            }
+        div.treeMapTooltip {
+            position: absolute;
+            text-align: center;
+            padding: 1px;
+            background: rgb(249, 227, 181);
+            color: black;  /* Sets the font color to black */
+            pointer-events: none;
+            white-space: nowrap; /* Keeps the text on one line */
+            overflow: hidden; /* Prevents text from spilling outside the div */
+            text-overflow: ellipsis; /* Adds an ellipsis if text is too long */
+            height: 25px; /* Fixed height */
+            font-size: 12px;
+            padding: 3px;
+        }
+        .treeMapHighlight {
+                stroke-width: 3px;
+                stroke: white;
+            }
+    </style>
+</head>
+<body>
+    <div id="treemap_div">
+        <svg id="treemap_svg"></svg>
+    </div>
+    <script src="/static/scripts/treeMap.js"></script>
+</body>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% block courtChart %}
+<head>
+    <link rel="stylesheet" href="../static/styles/courtChart.css">
+</head>
+<body>
+    <div id="courtChart-parent">
+        <svg id="courtChart-legend" width="400"></svg>
+        <svg id="courtChart-chart" width="400" height="400">
+            <g class="background-img">
+                <image href="https://raw.githubusercontent.com/fuyuGT/CS7450-data/main/halfcourt.svg"></image>
+            </g>
+        </svg>
+    </div>
+    <!-- <script src="/static/scripts/courtChart.js"></script>
+    <script src="/static/scripts/zone.js"></script>
+    <script src="/static/scripts/region.js"></script>
+    <script src="/static/scripts/utils/courtChartUtils.js"></script> -->
+  </body>
+{% endblock %}

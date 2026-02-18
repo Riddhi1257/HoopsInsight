@@ -1,0 +1,28 @@
+{% block courtChart %}
+
+<head>
+    <link rel="stylesheet" href="../static/styles/courtChart.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body style="background-color: black; color: white; text-align: center; padding-top: 100px;">
+    <div id="shotFrequency-parent">
+        <svg id="shotFrequency-legend" width="41"></svg>
+        <svg id="shotFrequency-chart" width="500" height="500">
+            <g class="background-img">
+                <image href="https://raw.githubusercontent.com/fuyuGT/CS7450-data/main/halfcourt.svg"></image>
+            </g>
+        </svg>
+        <svg id="shotFrequency-bargraph-vertical" width="100" height="500" style="background-color: black;"></svg>
+    </div>
+    <div>
+        <svg id="shotFrequency-bargraph-horizontal" width="560" height="100"></svg>
+    </div>
+    <script src="/static/scripts/shotscatterplot.js"></script>
+    <script src="/static/scripts/courtChart.js"></script>
+    <script src="/static/scripts/zone.js"></script>
+    <script src="/static/scripts/region.js"></script>
+    <script src="/static/scripts/utils/findZone.js"></script>
+</body>
+<br>
+Shot Distribution Scatterplot

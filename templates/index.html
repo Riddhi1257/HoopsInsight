@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HoopInsight</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="../static/styles/style.css">
+    <link rel="stylesheet" href="../static/styles/courtChart.css">
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" /> -->
+</head>
+
+<body>
+    <!-- style="background-color: #11232e; color: white; padding-top: 100px;" -->
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>HoopInsight</h1>
+        <div id="shotChartTypes"
+            style="position: absolute; margin-right: 10px; right: 10px; display: flex; flex-direction: row; align-items: flex-start;">
+            <div>
+                <input type="radio" id="shot" name="chartType" value="Shot" onclick="getChart(1); getChart(2)" checked>
+                <label for="shot">Shot</label>
+
+                <!-- <input type="radio" id="cell" name="chartType" value="Cell" onclick="getChart(1); getChart(2)">
+                <label for="cell">Cell</label> -->
+
+                <input type="radio" id="region" name="chartType" value="Region" onclick="getChart(1); getChart(2)">
+                <label for="region">Region</label>
+
+                <input type="radio" id="zone" name="chartType" value="Zone" onclick="getChart(1); getChart(2)">
+                <label for="zone">Zone</label>
+            </div>
+        </div>
+    </header>
+
+    <div class="row">
+        <div class="column">
+            <div id="form1">
+                <form id="playerForm1">
+                    <select id="playerSelect1" name="player_name1">
+                        <option value="" disabled selected>Select Player</option>
+                    </select>
+
+                    <br><br>
+
+                    <select id="seasonSelect1" name="season_year1">
+                        <option value="" disabled selected>Select Season</option>
+                        <option value="2025-26">2025-26</option>
+                        <option value="2024-25">2024-25</option>
+                        <option value="2023-24">2023-24</option>
+                        <option value="2022-23">2022-23</option>
+                        <option value="2021-22">2021-22</option>
+                        <option value="2020-21">2020-21</option>
+                        <option value="2019-20">2019-20</option>
+                        <option value="2018-19">2018-19</option>
+                    </select>
+
+                    <br><br>
+
+                    <input type="radio" id="preSeason1" name="seasonType1" value="Pre Season">
+                    <label for="preSeason1">Pre Season</label>
+                    <input type="radio" id="regularSeason1" name="seasonType1" value="Regular Season" checked>
+                    <label for="regularSeason1">Regular Season</label>
+
+                    <input type="radio" id="playoffs1" name="seasonType1" value="Playoffs">
+                    <label for="playoffs1">Playoffs</label>
+                    <input type="radio" id="allstar1" name="seasonType1" value="All Star">
+                    <label for="allstar1">All Star</label>
+                    <br><br>
+                    <input type="radio" id="shotAction1" name="shotType1" value="Shot Action" checked>
+                    <label for="shotAction1">Shot Action</label>
+                    <input type="radio" id="shotZone1" name="shotType1" value="Shot Zone">
+                    <label for="shotZone1">Shot Zone</label>
+                    <br><br>
+                    <button type="button" onclick="getChart(1)">Show Chart</button>
+                </form>
+            </div>
+            <div class="subRow">
+                <div class="subColumn" id="treemap_div1">
+                    <div class="playerDetail1" style="display: flex; align-items: center;">
+                        <img id="playerImage1" src="" style="width:150px; height:120px; display:none; margin-top:20px;">
+                        <span id="playerName1"></span>
+                    </div>
+                    <svg id="treemap_svg1"></svg>
+                </div>
+                <div class="subColumn" id="courtChart-parent1">
+                    <svg id="courtChart-legend1" width="400"></svg>
+                    <svg id="courtChart-chart1" width="400" height="400">
+                        <g class="background-img">
+                            <image href="https://raw.githubusercontent.com/fuyuGT/CS7450-data/main/halfcourt.svg">
+                            </image>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div id="form2">
+                <form id="playerForm2">
+                    <select id="playerSelect2" name="player_name2">
+                        <option value="" disabled selected>Select Player</option>
+                    </select>
+
+                    <br><br>
+
+                    <select id="seasonSelect2" name="season_year2">
+                        <option value="" disabled selected>Select Season</option>
+                        <option value="2025-26">2025-2</option>
+                        <option value="2024-25">2024-25</option>
+                        <option value="2023-24">2023-24</option>
+                        <option value="2022-23">2022-23</option>
+                        <option value="2021-22">2021-22</option>
+                        <option value="2020-21">2020-21</option>
+                        <option value="2019-20">2019-20</option>
+                        <option value="2018-19">2018-19</option>
+                    </select>
+
+                    <br><br>
+
+                    <input type="radio" id="preSeason2" name="seasonType2" value="Pre Season">
+                    <label for="preSeason2">Pre Season</label>
+
+                    <input type="radio" id="regularSeason2" name="seasonType2" value="Regular Season" checked>
+                    <label for="regularSeason2">Regular Season</label>
+
+                    <input type="radio" id="playoffs2" name="seasonType2" value="Playoffs">
+                    <label for="playoffs2">Playoffs</label>
+
+                    <input type="radio" id="allstar2" name="seasonType2" value="All Star">
+                    <label for="allstar2">All Star</label>
+                    <br><br>
+
+                    <input type="radio" id="shotAction2" name="shotType2" value="Shot Action" checked>
+                    <label for="shotAction2">Shot Action</label>
+                    <input type="radio" id="shotZone2" name="shotType2" value="Shot Zone">
+                    <label for="shotZone2">Shot Zone</label>
+                    <br><br>
+
+                    <button type="button" onclick="getChart(2)">Show Chart</button>
+                </form>
+            </div>
+            <div class="subRow">
+                <div class="subColumn" id="treemap_div2">
+                    <div class="playerDetail2" style="display: flex; align-items: center;">
+                        <img id="playerImage2" src="" style="width:150px; height:120px; display:none; margin-top:20px;">
+                        <span id="playerName2"></span>
+                    </div>
+                    <svg id="treemap_svg2"></svg>
+                </div>
+                <div class="subColumn" id="courtChart-parent2">
+                    <svg id="courtChart-legend2" width="400"></svg>
+                    <svg id="courtChart-chart2" width="400" height="400">
+                        <g class="background-img">
+                            <image href="https://raw.githubusercontent.com/fuyuGT/CS7450-data/main/halfcourt.svg">
+                            </image>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="column">
+            <div id="season_trends_div1">
+                <svg width="600" height="300" id="season_trends_svg1"></svg>
+            </div>
+            <div id="tooltip"
+                style="position: absolute; display: none; text-align: center; background: black; border: 1px solid black; border-radius: 5px; padding: 10px; pointer-events: none; z-index: 10;">
+            </div>
+        </div>
+        <div class="column">
+            <div id="season_trends_div2">
+                <svg width="600" height="300" id="season_trends_svg2"></svg>
+            </div>
+            <div id="tooltip"
+                style="position: absolute; display: none; text-align: center; background: black; border: 1px solid black; border-radius: 5px; padding: 10px; pointer-events: none; z-index: 10;">
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/static/scripts/index.js"></script>
+    <script src="/static/scripts/treeMap.js"></script>
+    <script src="/static/scripts/courtChart.js"></script>
+    <script src="/static/scripts/zone.js"></script>
+    <script src="/static/scripts/cell.js"></script>
+    <script src="/static/scripts/region.js"></script>
+    <script src="/static/scripts/utils/courtChartUtils.js"></script>
+    <script src="/static/scripts/shotDistance.js"></script>
+    <script src="/static/scripts/seasonTrends.js"></script>
+    <script src="/static/scripts/comparisonCharts.js"></script>
+    <script src="/static/scripts/utils/drawNeedle.js"></script>
+    <script src="/static/scripts/utils/drawTriangle.js"></script>
+    <script src="/static/scripts/shotscatterplot.js"></script>
+</body>
+
+</html>
